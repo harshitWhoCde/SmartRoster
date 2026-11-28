@@ -3,6 +3,8 @@ import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import { env } from './config/env.js';
+import { getDbConnectionState } from './config/db.js';
+import { errorHandler, notFoundHandler } from './middleware/errorMiddleware.js';
 
 const app = express();
 
@@ -40,33 +42,20 @@ app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true }));
 
 // Health check endpoint
-app.get('/api/health', (req, res) => {
+app.get('/api/health', (_req, res) => {
   res.status(200).json({
     success: true,
     message: 'Smart Roster API is running',
     data: {
       environment: env.NODE_ENV,
+      database: getDbConnectionState(),
       timestamp: new Date().toISOString(),
     },
   });
 });
 
-// 404 fallback
-app.use((req, res) => {
-  res.status(404).json({
-    success: false,
-    message: `Route not found: ${req.method} ${req.originalUrl}`,
-  });
-});
-
-// Centralized error handler
-app.use((err, req, res, _next) => {
-  const statusCode = err.statusCode || 500;
-  res.status(statusCode).json({
-    success: false,
-    message: err.message || 'Internal Server Error',
-    ...(env.NODE_ENV === 'development' && { stack: err.stack }),
-  });
-});
+// 404 & centralized error handling
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 export default app;

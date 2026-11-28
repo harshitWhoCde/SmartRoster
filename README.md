@@ -5,6 +5,7 @@ A production-quality MERN stack workforce scheduling and resource allocation man
 ## Current Status
 - **Phase 0**: Requirement analysis & system architecture completed.
 - **Phase 1**: Project initialization, environment setup, Express API skeleton (`/api/health`), Vite + React + Tailwind client shell, and Vitest/Supertest test harness completed.
+- **Phase 2**: MongoDB connection manager, UTC date/shift utilities, Zod validation & centralized error middlewares, and all 12 Mongoose schemas (`User`, `Employee`, `Pod`, `Brand`, `Process`, `Assignment`, `WorkingRule`, `Leave`, `Holiday`, `Roster`, `Conflict`, `RosterAuditLog`) completed and unit-tested.
 
 ## Project Structure
 ```text
