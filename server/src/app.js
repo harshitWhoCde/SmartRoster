@@ -11,6 +11,7 @@ import employeeRoutes from './routes/employeeRoutes.js';
 import brandRoutes from './routes/brandRoutes.js';
 import processRoutes from './routes/processRoutes.js';
 import podRoutes from './routes/podRoutes.js';
+import assignmentRoutes from './routes/assignmentRoutes.js';
 
 const app = express();
 
@@ -67,6 +68,7 @@ app.use('/api/employees', employeeRoutes);
 app.use('/api/brands', brandRoutes);
 app.use('/api/processes', processRoutes);
 app.use('/api/pods', podRoutes);
+app.use('/api/assignments', assignmentRoutes);
 
 // 404 & centralized error handling
 app.use(notFoundHandler);

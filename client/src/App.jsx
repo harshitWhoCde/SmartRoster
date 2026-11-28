@@ -10,6 +10,7 @@ import { EmployeesPage } from './pages/EmployeesPage';
 import { BrandsPage } from './pages/BrandsPage';
 import { ProcessesPage } from './pages/ProcessesPage';
 import { PodsPage } from './pages/PodsPage';
+import { AssignmentsPage } from './pages/AssignmentsPage';
 import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
 import { ROLES } from './utils/constants';
 
@@ -33,12 +34,6 @@ export function App() {
                   <Route path="/employees" element={<EmployeesPage />} />
                   <Route path="/brands" element={<BrandsPage />} />
                   <Route path="/pods" element={<PodsPage />} />
-                  <Route
-                    path="/assignments"
-                    element={
-                      <ModulePlaceholderPage title="Assignments" phase="Phase 6" />
-                    }
-                  />
                   <Route
                     path="/conflicts"
                     element={
@@ -77,6 +72,7 @@ export function App() {
                   />
                 </Route>
 
+                <Route path="/assignments" element={<AssignmentsPage />} />
                 <Route
                   path="/leaves-holidays"
                   element={

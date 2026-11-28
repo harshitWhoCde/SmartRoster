@@ -26,7 +26,7 @@ export const NAV_ITEMS = [
   { path: '/brands', label: 'Brands', icon: 'Building2', roles: ['ADMIN', 'POD_LEAD'] },
   { path: '/processes', label: 'Processes', icon: 'Workflow', roles: ['ADMIN'] },
   { path: '/pods', label: 'Pods & Teams', icon: 'Layers', roles: ['ADMIN', 'POD_LEAD'] },
-  { path: '/assignments', label: 'Assignments', icon: 'GitBranch', roles: ['ADMIN', 'POD_LEAD'] },
+  { path: '/assignments', label: 'Assignments', icon: 'GitBranch', roles: ['ADMIN', 'POD_LEAD', 'EMPLOYEE'] },
   { path: '/working-rules', label: 'Working Rules', icon: 'SlidersHorizontal', roles: ['ADMIN'] },
   { path: '/leaves-holidays', label: 'Leaves & Holidays', icon: 'CalendarOff', roles: ['ADMIN', 'POD_LEAD', 'EMPLOYEE'] },
   { path: '/generate-roster', label: 'Generate Roster', icon: 'Wand2', roles: ['ADMIN'] },
