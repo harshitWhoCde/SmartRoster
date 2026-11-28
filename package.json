@@ -1,0 +1,17 @@
+{
+  "name": "smart-roster-management",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smart Roster Management System - Full Stack MERN Workforce Scheduling Platform",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build:client": "npm --prefix client run build",
+    "test:server": "npm --prefix server test",
+    "seed": "npm --prefix server run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

@@ -1,0 +1,51 @@
+# Smart Roster Management System
+
+A production-quality MERN stack workforce scheduling and resource allocation management system designed for operations managers managing employees across multiple brands, processes, and operational pods.
+
+## Current Status
+- **Phase 0**: Requirement analysis & system architecture completed.
+- **Phase 1**: Project initialization, environment setup, Express API skeleton (`/api/health`), Vite + React + Tailwind client shell, and Vitest/Supertest test harness completed.
+
+## Project Structure
+```text
+smart-roster-management/
+├── client/                  # React + Vite + Tailwind CSS frontend
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── services/        # Axios API client
+│   │   └── utils/
+│   └── .env.example
+├── server/                  # Node.js + Express + Mongoose REST API
+│   ├── src/
+│   │   ├── config/          # Env validation (Zod)
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── seed/
+│   │   ├── services/
+│   │   │   └── roster/      # Scheduling & conflict engine
+│   │   ├── utils/
+│   │   ├── validators/
+│   │   ├── app.js           # Express app (testable without listening)
+│   │   └── server.js        # HTTP server & graceful shutdown
+│   ├── tests/
+│   └── .env.example
+├── .env.example             # Combined environment variable reference
+├── .gitignore
+└── package.json             # Root workspace scripts
+```
+
+## Quick Local Setup (Phase 1)
+1. Copy `server/.env.example` to `server/.env` and `client/.env.example` to `client/.env`.
+2. Install dependencies:
+   - `npm --prefix server install`
+   - `npm --prefix client install`
+3. Run backend tests: `npm --prefix server test`
+4. Run frontend production build check: `npm --prefix client run build`
+5. Start backend (`npm run dev:server`) and frontend (`npm run dev:client`).
