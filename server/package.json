@@ -10,7 +10,8 @@
     "start": "node src/server.js",
     "test": "vitest run",
     "test:watch": "vitest",
-    "seed": "node src/seed/seed.js"
+    "seed": "node src/seed/seed.js",
+    "seed:admin": "node src/seed/seedAdmin.js"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
