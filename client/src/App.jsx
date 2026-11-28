@@ -11,6 +11,8 @@ import { BrandsPage } from './pages/BrandsPage';
 import { ProcessesPage } from './pages/ProcessesPage';
 import { PodsPage } from './pages/PodsPage';
 import { AssignmentsPage } from './pages/AssignmentsPage';
+import { WorkingRulesPage } from './pages/WorkingRulesPage';
+import { LeavesHolidaysPage } from './pages/LeavesHolidaysPage';
 import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
 import { ROLES } from './utils/constants';
 
@@ -55,12 +57,7 @@ export function App() {
                   element={<ProtectedRoute allowedRoles={[ROLES.ADMIN]} />}
                 >
                   <Route path="/processes" element={<ProcessesPage />} />
-                  <Route
-                    path="/working-rules"
-                    element={
-                      <ModulePlaceholderPage title="Working Rules" phase="Phase 7" />
-                    }
-                  />
+                  <Route path="/working-rules" element={<WorkingRulesPage />} />
                   <Route
                     path="/generate-roster"
                     element={
@@ -73,15 +70,7 @@ export function App() {
                 </Route>
 
                 <Route path="/assignments" element={<AssignmentsPage />} />
-                <Route
-                  path="/leaves-holidays"
-                  element={
-                    <ModulePlaceholderPage
-                      title="Leaves & Holidays"
-                      phase="Phase 7"
-                    />
-                  }
-                />
+                <Route path="/leaves-holidays" element={<LeavesHolidaysPage />} />
                 <Route
                   path="/roster-calendar"
                   element={

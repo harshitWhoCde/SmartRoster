@@ -12,6 +12,9 @@ import brandRoutes from './routes/brandRoutes.js';
 import processRoutes from './routes/processRoutes.js';
 import podRoutes from './routes/podRoutes.js';
 import assignmentRoutes from './routes/assignmentRoutes.js';
+import workingRuleRoutes from './routes/workingRuleRoutes.js';
+import leaveRoutes from './routes/leaveRoutes.js';
+import holidayRoutes from './routes/holidayRoutes.js';
 
 const app = express();
 
@@ -69,6 +72,9 @@ app.use('/api/brands', brandRoutes);
 app.use('/api/processes', processRoutes);
 app.use('/api/pods', podRoutes);
 app.use('/api/assignments', assignmentRoutes);
+app.use('/api/working-rules', workingRuleRoutes);
+app.use('/api/leaves', leaveRoutes);
+app.use('/api/holidays', holidayRoutes);
 
 // 404 & centralized error handling
 app.use(notFoundHandler);

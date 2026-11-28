@@ -10,6 +10,7 @@ A production-quality MERN stack workforce scheduling and resource allocation man
 - **Phase 4**: Frontend foundation (`AuthContext`, `ToastContext`, Axios JWT interceptors, `ProtectedRoute`, reusable UI primitives, dark navy sidebar `MainLayout` with all 13 navigation routes, `LoginPage`, `SettingsPage`, live `DashboardPage` with Recharts) and `/api/dashboard/overview` backend endpoint completed.
 - **Phase 5**: Full CRUD, search/filtering, RBAC pod-scoping, bidirectional Pod–Employee sync, and detail views for **Employees**, **Brands**, **Processes**, and **Pods** (backend APIs + React pages).
 - **Phase 6**: Ternary **Resource Allocation / Assignments** (`Employee × Brand × Process`) with active-reference checks, overlapping date-range duplicate prevention, RBAC scoping (Admin/Pod Lead/Employee), and React `AssignmentsPage`.
+- **Phase 7**: **Working Rules**, **Leave & Comp-Off Workflow**, and **Public Holidays** management—including per-weekday staffing overrides, overlapping rule guards, post-approval roster impact detection, and React UIs (`WorkingRulesPage`, `LeavesHolidaysPage`).
 
 ## Project Structure
 ```text
