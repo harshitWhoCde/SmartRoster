@@ -7,6 +7,10 @@ import { getDbConnectionState } from './config/db.js';
 import { errorHandler, notFoundHandler } from './middleware/errorMiddleware.js';
 import authRoutes from './routes/authRoutes.js';
 import dashboardRoutes from './routes/dashboardRoutes.js';
+import employeeRoutes from './routes/employeeRoutes.js';
+import brandRoutes from './routes/brandRoutes.js';
+import processRoutes from './routes/processRoutes.js';
+import podRoutes from './routes/podRoutes.js';
 
 const app = express();
 
@@ -59,6 +63,10 @@ app.get('/api/health', (_req, res) => {
 // API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/employees', employeeRoutes);
+app.use('/api/brands', brandRoutes);
+app.use('/api/processes', processRoutes);
+app.use('/api/pods', podRoutes);
 
 // 404 & centralized error handling
 app.use(notFoundHandler);

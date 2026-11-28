@@ -6,6 +6,10 @@ import { MainLayout } from './layouts/MainLayout';
 import { LoginPage } from './pages/LoginPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { EmployeesPage } from './pages/EmployeesPage';
+import { BrandsPage } from './pages/BrandsPage';
+import { ProcessesPage } from './pages/ProcessesPage';
+import { PodsPage } from './pages/PodsPage';
 import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
 import { ROLES } from './utils/constants';
 
@@ -26,24 +30,9 @@ export function App() {
                     <ProtectedRoute allowedRoles={[ROLES.ADMIN, ROLES.POD_LEAD]} />
                   }
                 >
-                  <Route
-                    path="/employees"
-                    element={
-                      <ModulePlaceholderPage title="Employees" phase="Phase 5" />
-                    }
-                  />
-                  <Route
-                    path="/brands"
-                    element={
-                      <ModulePlaceholderPage title="Brands" phase="Phase 5" />
-                    }
-                  />
-                  <Route
-                    path="/pods"
-                    element={
-                      <ModulePlaceholderPage title="Pods & Teams" phase="Phase 5" />
-                    }
-                  />
+                  <Route path="/employees" element={<EmployeesPage />} />
+                  <Route path="/brands" element={<BrandsPage />} />
+                  <Route path="/pods" element={<PodsPage />} />
                   <Route
                     path="/assignments"
                     element={
@@ -70,12 +59,7 @@ export function App() {
                 <Route
                   element={<ProtectedRoute allowedRoles={[ROLES.ADMIN]} />}
                 >
-                  <Route
-                    path="/processes"
-                    element={
-                      <ModulePlaceholderPage title="Processes" phase="Phase 5" />
-                    }
-                  />
+                  <Route path="/processes" element={<ProcessesPage />} />
                   <Route
                     path="/working-rules"
                     element={

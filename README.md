@@ -8,6 +8,7 @@ A production-quality MERN stack workforce scheduling and resource allocation man
 - **Phase 2**: MongoDB connection manager, UTC date/shift utilities, Zod validation & centralized error middlewares, and all 12 Mongoose schemas (`User`, `Employee`, `Pod`, `Brand`, `Process`, `Assignment`, `WorkingRule`, `Leave`, `Holiday`, `Roster`, `Conflict`, `RosterAuditLog`) completed and unit-tested.
 - **Phase 3**: JWT authentication, `bcrypt` password hashing, `authenticate` & `authorize` RBAC middlewares, `/api/auth/*` endpoints, initial Admin seed script (`seedAdmin.js`), and Supertest auth/RBAC tests completed.
 - **Phase 4**: Frontend foundation (`AuthContext`, `ToastContext`, Axios JWT interceptors, `ProtectedRoute`, reusable UI primitives, dark navy sidebar `MainLayout` with all 13 navigation routes, `LoginPage`, `SettingsPage`, live `DashboardPage` with Recharts) and `/api/dashboard/overview` backend endpoint completed.
+- **Phase 5**: Full CRUD, search/filtering, RBAC pod-scoping, bidirectional Pod–Employee sync, and detail views for **Employees**, **Brands**, **Processes**, and **Pods** (backend APIs + React pages).
 
 ## Project Structure
 ```text
