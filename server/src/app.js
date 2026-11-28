@@ -15,6 +15,7 @@ import assignmentRoutes from './routes/assignmentRoutes.js';
 import workingRuleRoutes from './routes/workingRuleRoutes.js';
 import leaveRoutes from './routes/leaveRoutes.js';
 import holidayRoutes from './routes/holidayRoutes.js';
+import rosterRoutes from './routes/rosterRoutes.js';
 
 const app = express();
 
@@ -75,6 +76,7 @@ app.use('/api/assignments', assignmentRoutes);
 app.use('/api/working-rules', workingRuleRoutes);
 app.use('/api/leaves', leaveRoutes);
 app.use('/api/holidays', holidayRoutes);
+app.use('/api/rosters', rosterRoutes);
 
 // 404 & centralized error handling
 app.use(notFoundHandler);

@@ -13,6 +13,7 @@ import { PodsPage } from './pages/PodsPage';
 import { AssignmentsPage } from './pages/AssignmentsPage';
 import { WorkingRulesPage } from './pages/WorkingRulesPage';
 import { LeavesHolidaysPage } from './pages/LeavesHolidaysPage';
+import { GenerateRosterPage } from './pages/GenerateRosterPage';
 import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
 import { ROLES } from './utils/constants';
 
@@ -58,15 +59,7 @@ export function App() {
                 >
                   <Route path="/processes" element={<ProcessesPage />} />
                   <Route path="/working-rules" element={<WorkingRulesPage />} />
-                  <Route
-                    path="/generate-roster"
-                    element={
-                      <ModulePlaceholderPage
-                        title="Generate Roster"
-                        phase="Phase 8"
-                      />
-                    }
-                  />
+                  <Route path="/generate-roster" element={<GenerateRosterPage />} />
                 </Route>
 
                 <Route path="/assignments" element={<AssignmentsPage />} />

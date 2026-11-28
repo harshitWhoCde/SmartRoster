@@ -1,0 +1,121 @@
+import { Conflict, Employee, Roster } from '../models/index.js';
+import { ApiError } from '../utils/ApiError.js';
+import { ROLES } from '../utils/constants.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+import { generateMonthlyRoster } from '../services/roster/rosterGenerator.js';
+
+export const generate = asyncHandler(async (req, res) => {
+  const result = await generateMonthlyRoster({
+    ...req.body,
+    generatedBy: req.user._id,
+  });
+
+  res.status(201).json({
+    success: true,
+    message: `Monthly roster generated (${result.summary.coveragePercentage}% coverage, ${result.conflictsCount} conflict(s) detected)`,
+    data: {
+      rosterId: result.roster._id,
+      month: result.roster.month,
+      year: result.roster.year,
+      status: result.roster.status,
+      summary: result.summary,
+      conflictsCount: result.conflictsCount,
+    },
+  });
+});
+
+export const list = asyncHandler(async (req, res) => {
+  const { month, year, brandId, processId, podId, employeeId } = req.query;
+
+  if (month && year) {
+    const roster = await Roster.findOne({ month, year })
+      .populate('entries.employeeId', 'fullName employeeCode podId defaultWeeklyOffs')
+      .populate('entries.brandId', 'brandName brandCode')
+      .populate('entries.processId', 'processName processCode')
+      .populate('generatedBy', 'name email')
+      .lean();
+
+    if (!roster) {
+      return res.status(200).json({
+        success: true,
+        data: { roster: null, conflicts: [] },
+      });
+    }
+
+    let scopedPodEmployeeIds = null;
+    if (req.user.role === ROLES.POD_LEAD && req.user.employeeId?.podId) {
+      const podEmps = await Employee.find({ podId: req.user.employeeId.podId })
+        .select('_id')
+        .lean();
+      scopedPodEmployeeIds = new Set(podEmps.map((e) => String(e._id)));
+    } else if (podId) {
+      const podEmps = await Employee.find({ podId }).select('_id').lean();
+      scopedPodEmployeeIds = new Set(podEmps.map((e) => String(e._id)));
+    }
+
+    const filteredEntries = roster.entries.filter((entry) => {
+      const eId = String(entry.employeeId?._id || entry.employeeId);
+      if (req.user.role === ROLES.EMPLOYEE) {
+        if (eId !== String(req.user.employeeId?._id)) return false;
+      }
+      if (scopedPodEmployeeIds && !scopedPodEmployeeIds.has(eId)) return false;
+      if (employeeId && eId !== String(employeeId)) return false;
+      if (brandId && String(entry.brandId?._id || entry.brandId) !== String(brandId)) {
+        return false;
+      }
+      if (processId && String(entry.processId?._id || entry.processId) !== String(processId)) {
+        return false;
+      }
+      return true;
+    });
+
+    const conflicts = await Conflict.find({ rosterId: roster._id })
+      .populate('brandId', 'brandName brandCode')
+      .populate('processId', 'processName processCode')
+      .populate('employeeId', 'fullName employeeCode')
+      .populate('suggestedReplacementIds', 'fullName employeeCode')
+      .sort({ date: 1, severity: 1 })
+      .lean();
+
+    return res.status(200).json({
+      success: true,
+      data: {
+        roster: { ...roster, entries: filteredEntries },
+        conflicts,
+      },
+    });
+  }
+
+  const rosters = await Roster.find({})
+    .select('month year status summary generatedAt publishedAt')
+    .sort({ year: -1, month: -1 })
+    .lean();
+
+  return res.status(200).json({
+    success: true,
+    data: { rosters },
+  });
+});
+
+export const getById = asyncHandler(async (req, res) => {
+  const roster = await Roster.findById(req.params.id)
+    .populate('entries.employeeId', 'fullName employeeCode podId')
+    .populate('entries.brandId', 'brandName brandCode')
+    .populate('entries.processId', 'processName processCode')
+    .lean();
+
+  if (!roster) throw new ApiError(404, 'Roster not found');
+
+  const conflicts = await Conflict.find({ rosterId: roster._id })
+    .populate('brandId', 'brandName brandCode')
+    .populate('processId', 'processName processCode')
+    .populate('employeeId', 'fullName employeeCode')
+    .populate('suggestedReplacementIds', 'fullName employeeCode')
+    .sort({ date: 1 })
+    .lean();
+
+  res.status(200).json({
+    success: true,
+    data: { roster, conflicts },
+  });
+});
