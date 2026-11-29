@@ -21,22 +21,29 @@ import reportRoutes from './routes/reportRoutes.js';
 
 const app = express();
 
+// Trust Render / reverse-proxy headers (required by express-rate-limit behind proxies)
+app.set('trust proxy', 1);
+
 // Security headers
 app.use(helmet());
 
-// CORS configuration supporting single or comma-separated allowed origins
-const allowedOrigins = env.CLIENT_URL.split(',').map((origin) => origin.trim());
-app.use(
-  cors({
-    origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-      return callback(new Error(`Origin ${origin} is not allowed by CORS`));
-    },
-    credentials: true,
-  })
+// CORS configuration supporting single or comma-separated allowed origins (ignores trailing slashes)
+const allowedOrigins = env.CLIENT_URL.split(',').map((origin) =>
+  origin.trim().replace(/\/+$/, '')
 );
+const corsOptions = {
+  origin(origin, callback) {
+    const normalized = origin ? origin.replace(/\/+$/, '') : origin;
+    if (!normalized || allowedOrigins.includes(normalized)) {
+      return callback(null, true);
+    }
+    return callback(new Error(`Origin ${origin} is not allowed by CORS`));
+  },
+  credentials: true,
+  optionsSuccessStatus: 204,
+};
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 // Rate limiting on API routes
 const apiLimiter = rateLimit({
