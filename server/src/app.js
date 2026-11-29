@@ -17,6 +17,7 @@ import leaveRoutes from './routes/leaveRoutes.js';
 import holidayRoutes from './routes/holidayRoutes.js';
 import rosterRoutes from './routes/rosterRoutes.js';
 import conflictRoutes from './routes/conflictRoutes.js';
+import reportRoutes from './routes/reportRoutes.js';
 
 const app = express();
 
@@ -79,6 +80,7 @@ app.use('/api/leaves', leaveRoutes);
 app.use('/api/holidays', holidayRoutes);
 app.use('/api/rosters', rosterRoutes);
 app.use('/api/conflicts', conflictRoutes);
+app.use('/api/reports', reportRoutes);
 
 // 404 & centralized error handling
 app.use(notFoundHandler);

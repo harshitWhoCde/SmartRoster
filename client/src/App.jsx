@@ -16,7 +16,7 @@ import { LeavesHolidaysPage } from './pages/LeavesHolidaysPage';
 import { GenerateRosterPage } from './pages/GenerateRosterPage';
 import { ConflictsPage } from './pages/ConflictsPage';
 import { RosterCalendarPage } from './pages/RosterCalendarPage';
-import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
+import { ReportsPage } from './pages/ReportsPage';
 import { ROLES } from './utils/constants';
 
 export function App() {
@@ -40,12 +40,7 @@ export function App() {
                   <Route path="/brands" element={<BrandsPage />} />
                   <Route path="/pods" element={<PodsPage />} />
                   <Route path="/conflicts" element={<ConflictsPage />} />
-                  <Route
-                    path="/reports"
-                    element={
-                      <ModulePlaceholderPage title="Reports" phase="Phase 12" />
-                    }
-                  />
+                  <Route path="/reports" element={<ReportsPage />} />
                 </Route>
 
                 <Route
