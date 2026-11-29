@@ -24,4 +24,20 @@ if (!parsed.success) {
   process.exit(1);
 }
 
+if (parsed.data.NODE_ENV === 'production') {
+  const missingProd = [];
+  if (!process.env.MONGODB_URI) missingProd.push('MONGODB_URI');
+  if (!process.env.JWT_SECRET || process.env.JWT_SECRET.includes('dev_only')) {
+    missingProd.push('JWT_SECRET');
+  }
+  if (!process.env.CLIENT_URL) missingProd.push('CLIENT_URL');
+
+  if (missingProd.length > 0) {
+    console.error(
+      `Missing or unsafe production environment variables: ${missingProd.join(', ')}`
+    );
+    process.exit(1);
+  }
+}
+
 export const env = parsed.data;
