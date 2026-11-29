@@ -14,6 +14,7 @@ A production-quality MERN stack workforce scheduling and resource allocation man
 - **Phase 8**: Modular **Automatic Roster Generation Engine** (`services/roster/`: `availabilityChecker`, `coverageChecker`, `constraintValidator`, `rosterScoring`, `conflictDetector`, `rosterGenerator`), `/api/rosters/generate` endpoints, realistic **30-employee / 10-brand / 5-pod / 4-process** seed (`seed.js`), and `GenerateRosterPage`.
 - **Phase 9**: **Conflict Management & Publish Validation Gate** (`/api/conflicts`, `/api/rosters/:id/validate`, `/api/rosters/:id/publish`, `/api/rosters/:id/unpublish`, Admin-only override with mandatory reason, `ConflictsPage`).
 - **Phase 10**: **Interactive Roster Calendar & Manual Editing** (Monthly/Weekly & Company/Pod/Brand/Process/Employee views, color-coded status grid + coverage-gap strip, targeted non-mutating `/entries/preview` validation impact + `/entries` save in `EntryEditModal` & `RosterCalendarPage`).
+- **Phase 11**: **Change Management & Targeted Revalidation** (`GET /api/rosters/:id/revalidation-plan`, `POST /api/rosters/:id/revalidate-affected`, `GET /api/rosters/:id/audit-logs`, conflict-free backup ranking, preservation of unrelated entries, and `ChangeManagementPanel`).
 
 ## Project Structure
 ```text

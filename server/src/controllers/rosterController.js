@@ -9,6 +9,11 @@ import {
   unpublishRosterById,
 } from '../services/conflictService.js';
 import { editRosterEntry } from '../services/roster/rosterEditService.js';
+import {
+  applyTargetedRevalidation,
+  getRevalidationPlan,
+  getRosterAuditLogs,
+} from '../services/roster/changeManagementService.js';
 
 export const generate = asyncHandler(async (req, res) => {
   const result = await generateMonthlyRoster({
@@ -179,5 +184,30 @@ export const applyEntryEdit = asyncHandler(async (req, res) => {
     success: true,
     message: 'Roster entry updated and validated',
     data: result,
+  });
+});
+
+export const getAuditLogs = asyncHandler(async (req, res) => {
+  const data = await getRosterAuditLogs(req.params.id);
+  res.status(200).json({ success: true, data });
+});
+
+export const getRevalidationSuggestions = asyncHandler(async (req, res) => {
+  const data = await getRevalidationPlan(req.params.id);
+  res.status(200).json({ success: true, data });
+});
+
+export const revalidateAffected = asyncHandler(async (req, res) => {
+  const data = await applyTargetedRevalidation({
+    rosterId: req.params.id,
+    ...req.body,
+    actorUser: req.user,
+  });
+  res.status(200).json({
+    success: true,
+    message: data.replacementAssigned
+      ? 'Impacted entry revalidated and backup replacement assigned'
+      : 'Impacted entry converted to leave and coverage revalidated',
+    data,
   });
 });

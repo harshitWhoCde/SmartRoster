@@ -7,6 +7,7 @@ import {
   editRosterEntrySchema,
   generateRosterSchema,
   getRosterQuerySchema,
+  revalidateAffectedSchema,
   rosterIdParamSchema,
 } from '../validators/rosterValidator.js';
 import { ROLES } from '../utils/constants.js';
@@ -62,6 +63,24 @@ router.patch(
   authorize(ROLES.ADMIN),
   validate(editRosterEntrySchema),
   rosterController.applyEntryEdit
+);
+router.get(
+  '/:id/audit-logs',
+  authorize(ROLES.ADMIN, ROLES.POD_LEAD),
+  validate(rosterIdParamSchema),
+  rosterController.getAuditLogs
+);
+router.get(
+  '/:id/revalidation-plan',
+  authorize(ROLES.ADMIN, ROLES.POD_LEAD),
+  validate(rosterIdParamSchema),
+  rosterController.getRevalidationSuggestions
+);
+router.post(
+  '/:id/revalidate-affected',
+  authorize(ROLES.ADMIN),
+  validate(revalidateAffectedSchema),
+  rosterController.revalidateAffected
 );
 
 export default router;

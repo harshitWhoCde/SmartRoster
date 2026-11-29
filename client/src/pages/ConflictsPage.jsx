@@ -15,6 +15,7 @@ import { StatCard } from '../components/common/StatCard';
 import { StatusBadge } from '../components/common/StatusBadge';
 import { DataTable } from '../components/common/DataTable';
 import { Modal } from '../components/common/Modal';
+import { ChangeManagementPanel } from '../components/roster/ChangeManagementPanel';
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -370,6 +371,11 @@ export function ConflictsPage() {
         onPageChange={(page) => setFilters((f) => ({ ...f, page }))}
         emptyTitle="No scheduling conflicts"
         emptyDescription="No conflicts match the selected month and filter criteria."
+      />
+
+      <ChangeManagementPanel
+        rosterId={rosterMeta?._id}
+        onUpdated={() => loadConflictsAndRoster(filters)}
       />
 
       <Modal

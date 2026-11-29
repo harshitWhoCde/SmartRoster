@@ -33,4 +33,16 @@ export const rosterService = {
     const res = await api.patch(`/rosters/${rosterId}/entries`, payload);
     return res.data.data;
   },
+  async getAuditLogs(rosterId) {
+    const res = await api.get(`/rosters/${rosterId}/audit-logs`);
+    return res.data.data;
+  },
+  async getRevalidationPlan(rosterId) {
+    const res = await api.get(`/rosters/${rosterId}/revalidation-plan`);
+    return res.data.data;
+  },
+  async revalidateAffected(rosterId, payload) {
+    const res = await api.post(`/rosters/${rosterId}/revalidate-affected`, payload);
+    return res.data.data;
+  },
 };

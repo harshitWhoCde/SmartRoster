@@ -55,3 +55,16 @@ export const editRosterEntrySchema = {
     reason: z.string().trim().max(300).optional().default(''),
   }),
 };
+
+export const revalidateAffectedSchema = {
+  params: z.object({
+    id: objectIdSchema,
+  }),
+  body: z.object({
+    entryId: objectIdSchema,
+    replacementEmployeeId: objectIdSchema.nullable().optional(),
+    autoAssignBestBackup: z.boolean().optional().default(false),
+    allowPublishedEdit: z.boolean().optional().default(false),
+    reason: z.string().trim().max(300).optional().default(''),
+  }),
+};
