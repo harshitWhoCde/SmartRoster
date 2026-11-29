@@ -32,5 +32,23 @@ router.post(
   validate(generateRosterSchema),
   rosterController.generate
 );
+router.post(
+  '/:id/validate',
+  authorize(ROLES.ADMIN, ROLES.POD_LEAD),
+  validate(rosterIdParamSchema),
+  rosterController.validateRoster
+);
+router.post(
+  '/:id/publish',
+  authorize(ROLES.ADMIN),
+  validate(rosterIdParamSchema),
+  rosterController.publish
+);
+router.post(
+  '/:id/unpublish',
+  authorize(ROLES.ADMIN),
+  validate(rosterIdParamSchema),
+  rosterController.unpublish
+);
 
 export default router;

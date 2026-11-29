@@ -13,4 +13,16 @@ export const rosterService = {
     const res = await api.post('/rosters/generate', payload);
     return res.data.data;
   },
+  async validate(id) {
+    const res = await api.post(`/rosters/${id}/validate`);
+    return res.data.data;
+  },
+  async publish(id) {
+    const res = await api.post(`/rosters/${id}/publish`);
+    return res.data.data.roster;
+  },
+  async unpublish(id) {
+    const res = await api.post(`/rosters/${id}/unpublish`);
+    return res.data.data.roster;
+  },
 };

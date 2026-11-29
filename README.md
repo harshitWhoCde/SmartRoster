@@ -12,6 +12,7 @@ A production-quality MERN stack workforce scheduling and resource allocation man
 - **Phase 6**: Ternary **Resource Allocation / Assignments** (`Employee × Brand × Process`) with active-reference checks, overlapping date-range duplicate prevention, RBAC scoping (Admin/Pod Lead/Employee), and React `AssignmentsPage`.
 - **Phase 7**: **Working Rules**, **Leave & Comp-Off Workflow**, and **Public Holidays** management—including per-weekday staffing overrides, overlapping rule guards, post-approval roster impact detection, and React UIs (`WorkingRulesPage`, `LeavesHolidaysPage`).
 - **Phase 8**: Modular **Automatic Roster Generation Engine** (`services/roster/`: `availabilityChecker`, `coverageChecker`, `constraintValidator`, `rosterScoring`, `conflictDetector`, `rosterGenerator`), `/api/rosters/generate` endpoints, realistic **30-employee / 10-brand / 5-pod / 4-process** seed (`seed.js`), and `GenerateRosterPage`.
+- **Phase 9**: **Conflict Management & Publish Validation Gate** (`/api/conflicts`, `/api/rosters/:id/validate`, `/api/rosters/:id/publish`, `/api/rosters/:id/unpublish`, Admin-only override with mandatory reason, `ConflictsPage`).
 
 ## Project Structure
 ```text

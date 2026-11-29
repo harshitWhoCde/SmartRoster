@@ -3,6 +3,11 @@ import { ApiError } from '../utils/ApiError.js';
 import { ROLES } from '../utils/constants.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { generateMonthlyRoster } from '../services/roster/rosterGenerator.js';
+import {
+  publishRosterById,
+  revalidateRosterById,
+  unpublishRosterById,
+} from '../services/conflictService.js';
 
 export const generate = asyncHandler(async (req, res) => {
   const result = await generateMonthlyRoster({
@@ -117,5 +122,34 @@ export const getById = asyncHandler(async (req, res) => {
   res.status(200).json({
     success: true,
     data: { roster, conflicts },
+  });
+});
+
+export const validateRoster = asyncHandler(async (req, res) => {
+  const result = await revalidateRosterById(req.params.id, req.user);
+  res.status(200).json({
+    success: true,
+    message: result.isPublishable
+      ? 'Validation passed: roster is ready to publish'
+      : `Validation completed: ${result.blockingConflictsCount} blocking conflict(s) found`,
+    data: result,
+  });
+});
+
+export const publish = asyncHandler(async (req, res) => {
+  const roster = await publishRosterById(req.params.id, req.user);
+  res.status(200).json({
+    success: true,
+    message: 'Roster published successfully',
+    data: { roster },
+  });
+});
+
+export const unpublish = asyncHandler(async (req, res) => {
+  const roster = await unpublishRosterById(req.params.id, req.user);
+  res.status(200).json({
+    success: true,
+    message: 'Roster unlocked back to DRAFT',
+    data: { roster },
   });
 });
