@@ -66,11 +66,15 @@ export function findSuggestedReplacements({
       );
 
     if (!hasOverlap) {
-      candidates.push(emp);
+      candidates.push({
+        emp,
+        existingShiftCount: existingEntries.length,
+      });
     }
   }
 
-  return candidates.slice(0, 5);
+  candidates.sort((a, b) => a.existingShiftCount - b.existingShiftCount);
+  return candidates.slice(0, 5).map((c) => c.emp);
 }
 
 /**
