@@ -8,6 +8,7 @@ import {
   revalidateRosterById,
   unpublishRosterById,
 } from '../services/conflictService.js';
+import { editRosterEntry } from '../services/roster/rosterEditService.js';
 
 export const generate = asyncHandler(async (req, res) => {
   const result = await generateMonthlyRoster({
@@ -151,5 +152,32 @@ export const unpublish = asyncHandler(async (req, res) => {
     success: true,
     message: 'Roster unlocked back to DRAFT',
     data: { roster },
+  });
+});
+
+export const previewEntryEdit = asyncHandler(async (req, res) => {
+  const result = await editRosterEntry({
+    rosterId: req.params.id,
+    ...req.body,
+    commit: false,
+    actorUser: req.user,
+  });
+  res.status(200).json({
+    success: true,
+    data: result,
+  });
+});
+
+export const applyEntryEdit = asyncHandler(async (req, res) => {
+  const result = await editRosterEntry({
+    rosterId: req.params.id,
+    ...req.body,
+    commit: true,
+    actorUser: req.user,
+  });
+  res.status(200).json({
+    success: true,
+    message: 'Roster entry updated and validated',
+    data: result,
   });
 });

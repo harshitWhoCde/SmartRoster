@@ -25,4 +25,12 @@ export const rosterService = {
     const res = await api.post(`/rosters/${id}/unpublish`);
     return res.data.data.roster;
   },
+  async previewEntryEdit(rosterId, payload) {
+    const res = await api.post(`/rosters/${rosterId}/entries/preview`, payload);
+    return res.data.data;
+  },
+  async applyEntryEdit(rosterId, payload) {
+    const res = await api.patch(`/rosters/${rosterId}/entries`, payload);
+    return res.data.data;
+  },
 };

@@ -4,6 +4,7 @@ import { authenticate } from '../middleware/authMiddleware.js';
 import { authorize } from '../middleware/roleMiddleware.js';
 import { validate } from '../middleware/validateMiddleware.js';
 import {
+  editRosterEntrySchema,
   generateRosterSchema,
   getRosterQuerySchema,
   rosterIdParamSchema,
@@ -49,6 +50,18 @@ router.post(
   authorize(ROLES.ADMIN),
   validate(rosterIdParamSchema),
   rosterController.unpublish
+);
+router.post(
+  '/:id/entries/preview',
+  authorize(ROLES.ADMIN),
+  validate(editRosterEntrySchema),
+  rosterController.previewEntryEdit
+);
+router.patch(
+  '/:id/entries',
+  authorize(ROLES.ADMIN),
+  validate(editRosterEntrySchema),
+  rosterController.applyEntryEdit
 );
 
 export default router;

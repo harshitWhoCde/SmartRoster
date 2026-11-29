@@ -15,6 +15,7 @@ import { WorkingRulesPage } from './pages/WorkingRulesPage';
 import { LeavesHolidaysPage } from './pages/LeavesHolidaysPage';
 import { GenerateRosterPage } from './pages/GenerateRosterPage';
 import { ConflictsPage } from './pages/ConflictsPage';
+import { RosterCalendarPage } from './pages/RosterCalendarPage';
 import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
 import { ROLES } from './utils/constants';
 
@@ -57,15 +58,7 @@ export function App() {
 
                 <Route path="/assignments" element={<AssignmentsPage />} />
                 <Route path="/leaves-holidays" element={<LeavesHolidaysPage />} />
-                <Route
-                  path="/roster-calendar"
-                  element={
-                    <ModulePlaceholderPage
-                      title="Roster Calendar"
-                      phase="Phase 10"
-                    />
-                  }
-                />
+                <Route path="/roster-calendar" element={<RosterCalendarPage />} />
                 <Route path="/settings" element={<SettingsPage />} />
               </Route>
             </Route>
