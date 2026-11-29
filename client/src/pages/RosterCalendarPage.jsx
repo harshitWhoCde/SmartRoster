@@ -500,6 +500,23 @@ export function RosterCalendarPage() {
                                 );
                               })
                             )}
+                            {isAdmin &&
+                              entries.some((e) => e.status === 'WORKING') && (
+                                <button
+                                  type="button"
+                                  title="Add another shift on this date"
+                                  onClick={() =>
+                                    setEditTarget({
+                                      employee: emp,
+                                      dateKey: d.key,
+                                      entry: null,
+                                    })
+                                  }
+                                  className="w-full py-0.5 rounded border border-dashed border-slate-200 text-slate-400 hover:border-slate-400 hover:text-slate-600 flex items-center justify-center"
+                                >
+                                  <Plus className="h-2.5 w-2.5" />
+                                </button>
+                              )}
                           </div>
                         </td>
                       );

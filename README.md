@@ -16,6 +16,7 @@ A production-quality MERN stack workforce scheduling and resource allocation man
 - **Phase 10**: **Interactive Roster Calendar & Manual Editing** (Monthly/Weekly & Company/Pod/Brand/Process/Employee views, color-coded status grid + coverage-gap strip, targeted non-mutating `/entries/preview` validation impact + `/entries` save in `EntryEditModal` & `RosterCalendarPage`).
 - **Phase 11**: **Change Management & Targeted Revalidation** (`GET /api/rosters/:id/revalidation-plan`, `POST /api/rosters/:id/revalidate-affected`, `GET /api/rosters/:id/audit-logs`, conflict-free backup ranking, preservation of unrelated entries, and `ChangeManagementPanel`).
 - **Phase 12**: **Analytics, Reports & CSV Export** (`GET /api/reports/monthly`, `GET /api/reports/monthly/export` with employee working days, weekly-off/leave splits, brand staffing, process coverage, pod workload, and `ReportsPage`).
+- **Phase 13**: **Comprehensive Testing & Hardening** (54 tests across 13 Vitest/Supertest suites covering all scheduling constraints, overnight shift overlaps, manual edit preservation, scoped holidays, and RBAC + Vite `manualChunks` bundle optimization + multi-shift add trigger on `RosterCalendarPage`).
 
 ## Project Structure
 ```text
